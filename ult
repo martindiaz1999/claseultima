@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiples Datos</title>
+</head>
+<style>
+    table, th, td{
+        border-width: 1px;
+        border-style: double;
+        border-color:blue;
+    }
+</style>
+<body>
+    <h1>Datos Alumnos</h1>
+    <p>Se ingresaran multiples datos modificando el DOM con JavaScript</p>
+    <table id="tablaAlumnos">
+        <tr>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Curso</th>
+            <th>Nota 1</th>
+            <th>Nota 2</th>
+            <th>Nota 3</th>
+            <th>Promedio</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+    </table>
+    <p>Cantidad de alumnos: <span id="cantidad"></span></p>
+   <button type="button" onclick="insertar()">Ingresar alumno</button>
+   <button type="button" onclick="calcular()">Contar Alumnos</button> 
+</body>
+<script>
+    function insertar(){
+        const tabla = document.getElementById("tablaAlumnos");
+        const fila = tabla.insertRow(1);
+        const celdaNombre = fila.insertCell(0);
+        const celdaApellido = fila.insertCell(1);
+        const celdaCurso = fila.insertCell(2);
+        const celdaNotauno = fila.insertCell(3);
+        const celdaNotados = fila.insertCell(4);
+        const celdaNotatres = fila.insertCell(5);
+        const celdaProm = fila.insertCell(6);
+        const celdaEstado = fila.insertCell(7);
+        const celdaAcciones = fila.insertCell(8);
+
+        celdaNombre.innerText = prompt("ingrese Nombre");
+        celdaApellido.innerText = prompt("Ingrese Apellido");
+        celdaCurso.innerText = prompt("Ingrese curso");
+        
+        let n1 = parseInt(prompt("ingrese nota 1"));
+        let n2 = parseInt(prompt("ingrese nota 2"));
+        let n3 = parseInt(prompt("ingrese nota 3"));
+        celdaNotauno.innerText = n1;
+        celdaNotados.innerText = n2;
+        celdaNotatres.innerText = n3;
+        let promedio = (n1 + n2 + n3) / 3;
+        if (promedio >= 7){
+            celdaEstado.innerText = "Aprobado";
+            celdaEstado.style.color = "green"
+        } else {
+            celdaEstado.innerText = "Desaprobado";
+            celdaEstado.style.color = "red"
+        };
+
+        celdaProm.innerText = promedio;
+    
+        celdaAcciones.innerHTML = "<button type='button' onclick='eliminar(this)'>eliminar</button>";
+    }
+
+    function calcular(){
+        let cantidad = document.getElementById("tablaAlumnos").rows.length;
+        document.getElementById("cantidad").innerText = cantidad - 1;
+    }
+
+    function eliminar(r){
+        const indice = r.parentNode.parentNode.rowIndex;
+        document.getElementById("tablaAlumnos").deleteRow(indice);
+    }
+</script>
+</html>
